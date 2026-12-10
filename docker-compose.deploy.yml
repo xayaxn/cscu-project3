@@ -17,6 +17,8 @@ services:
 
   go-api:
     image: xayaxn/project3-go-api:${IMAGE_TAG:-latest}
+    deploy:
+      replicas: 2
     networks:
       - project3-network
 
