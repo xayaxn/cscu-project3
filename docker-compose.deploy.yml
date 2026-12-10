@@ -1,0 +1,37 @@
+services:
+  frontend:
+    image: xayaxn/project3-frontend:${IMAGE_TAG:-latest}
+    environment:
+      DOTNET_API_URL: http://dotnet-api:8080
+      GO_API_URL: http://go-api:9090
+    depends_on:
+      - dotnet-api
+      - go-api
+    networks:
+      - project3-network
+
+  dotnet-api:
+    image: xayaxn/project3-dotnet-api:${IMAGE_TAG:-latest}
+    networks:
+      - project3-network
+
+  go-api:
+    image: xayaxn/project3-go-api:${IMAGE_TAG:-latest}
+    networks:
+      - project3-network
+
+  nginx:
+    image: xayaxn/project3-nginx:${IMAGE_TAG:-latest}
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - dotnet-api
+      - go-api
+    networks:
+      - project3-network
+
+networks:
+  project3-network:
+    name: project3-network
+    driver: bridge
